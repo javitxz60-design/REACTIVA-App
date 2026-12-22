@@ -7,6 +7,9 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: reactiva_app
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -32,4 +35,4 @@ jobs:
             --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
             --dart-define=CLINIC_EMAIL=equipo@reactiva.app
       - uses: actions/upload-artifact@v4
-        with: { name: reactiva-apk, path: build/app/outputs/flutter-apk/app-release.apk }
+        with: { name: reactiva-apk, path: reactiva_app/build/app/outputs/flutter-apk/app-release.apk }
